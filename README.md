@@ -4,8 +4,8 @@ A returns desk for a small online store.
 
 When a customer wants to return or replace something, an agent raises a request against an order. Other agents then work the queue: search and filter, open a case, leave notes, move it through review, approve or reject it, and finally close it out — without destroying the record when it leaves the desk.
 
-**Deployed URL:** _add your Vercel URL here after deploy_  
-**Repository:** _add your public GitHub URL here_
+**Deployed URL:** https://request-desk-flame.vercel.app/  
+**Repository:** https://github.com/Shravan-23/RequestDesk.git
 
 This is a standalone take-home product (not a Frido project). The choices below — schema, API shape, error format, project layout — are intentional and documented so they can be defended in a technical round.
 
