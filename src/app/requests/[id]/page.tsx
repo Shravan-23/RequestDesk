@@ -12,7 +12,7 @@ export default function RequestPage(props: Props) {
   return (
     <Suspense
       fallback={
-        <div className="rounded-xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-500">
+        <div className="panel p-8 text-center text-sm text-[var(--muted)]">
           Loading request…
         </div>
       }

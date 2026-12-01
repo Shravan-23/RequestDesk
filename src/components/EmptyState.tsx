@@ -6,9 +6,9 @@ export function EmptyState({
   description: string;
 }) {
   return (
-    <div className="rounded-xl border border-dashed border-stone-300 bg-white/60 px-6 py-14 text-center">
-      <p className="font-display text-lg text-stone-800">{title}</p>
-      <p className="mx-auto mt-2 max-w-md text-sm text-stone-500">
+    <div className="panel px-6 py-14 text-center">
+      <p className="text-base font-semibold text-[var(--foreground)]">{title}</p>
+      <p className="mx-auto mt-2 max-w-md text-sm text-[var(--muted)]">
         {description}
       </p>
     </div>

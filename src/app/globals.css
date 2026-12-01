@@ -1,31 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3efe8;
-  --foreground: #1c1917;
-  --panel: #fffdf9;
-  --ink: #1c1917;
-  --muted: #78716c;
-  --accent: #115e59;
-  --line: #e7e0d5;
+  --background: #e9ece7;
+  --foreground: #171c19;
+  --panel: #ffffff;
+  --muted: #5f6a63;
+  --accent: #1f4f46;
+  --accent-hover: #163a34;
+  --line: #d5dbd4;
+  --soft: #f4f6f3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
   --font-sans: var(--font-body);
-  --font-display: var(--font-display);
   --font-mono: var(--font-mono);
 }
 
 body {
-  background:
-    radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 28%),
-    linear-gradient(180deg, #f7f4ef 0%, #efe8dc 100%);
+  background-color: var(--background);
+  background-image:
+    linear-gradient(rgba(23, 28, 25, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 28, 25, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
   color: var(--foreground);
   min-height: 100vh;
 }
 
-.font-display {
-  font-family: var(--font-display), ui-serif, Georgia, serif;
+.field {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.field:focus {
+  background: #fff;
+  border-color: #7a9a92;
+  box-shadow: 0 0 0 3px rgba(31, 79, 70, 0.12);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 6px;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--foreground);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--soft);
+  border-color: #b8c2bb;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(23, 28, 25, 0.04);
 }

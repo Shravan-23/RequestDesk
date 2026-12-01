@@ -51,11 +51,11 @@ export function NewRequestForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
+    <form onSubmit={onSubmit} className="space-y-4">
       {error ? <Alert title="Request not created">{error}</Alert> : null}
 
-      <section className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
-        <h2 className="font-display text-lg text-stone-900">Customer</h2>
+      <section className="panel p-4 sm:p-5">
+        <h2 className="text-base font-semibold">Customer</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <Field
             label="Name"
@@ -78,8 +78,8 @@ export function NewRequestForm() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
-        <h2 className="font-display text-lg text-stone-900">Order & item</h2>
+      <section className="panel p-4 sm:p-5">
+        <h2 className="text-base font-semibold">Order & item</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <Field
             label="Order ID"
@@ -109,14 +109,14 @@ export function NewRequestForm() {
             onChange={(v) => setField("quantity", v)}
           />
           <label className="block text-sm">
-            <span className="mb-1 block font-medium text-stone-700">
-              Reason <span className="text-rose-600">*</span>
+            <span className="mb-1 block font-medium">
+              Reason <span className="text-[#9b2c2c]">*</span>
             </span>
             <select
               required
               value={form.reason}
               onChange={(e) => setField("reason", e.target.value)}
-              className="w-full rounded-md border border-stone-300 bg-stone-50 px-3 py-2 outline-none focus:bg-white focus:ring-2 focus:ring-teal-700/30"
+              className="field"
             >
               {REASONS.map((r) => (
                 <option key={r} value={r}>
@@ -128,23 +128,19 @@ export function NewRequestForm() {
         </div>
       </section>
 
-      <p className="text-xs text-stone-500">
+      <p className="text-xs text-[var(--muted)]">
         A unique reference is assigned automatically when you save — you never
         type it in.
       </p>
 
-      <div className="flex flex-wrap gap-3">
-        <button
-          type="submit"
-          disabled={saving}
-          className="rounded-md bg-teal-800 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700 disabled:opacity-60"
-        >
+      <div className="flex flex-wrap gap-2">
+        <button type="submit" disabled={saving} className="btn btn-primary">
           {saving ? "Saving…" : "Raise request"}
         </button>
         <button
           type="button"
           onClick={() => router.push("/")}
-          className="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm text-stone-700 hover:bg-stone-50"
+          className="btn btn-secondary"
         >
           Cancel
         </button>
@@ -172,9 +168,9 @@ function Field({
 }) {
   return (
     <label className={`block text-sm ${className}`}>
-      <span className="mb-1 block font-medium text-stone-700">
+      <span className="mb-1 block font-medium">
         {label}
-        {required ? <span className="text-rose-600"> *</span> : null}
+        {required ? <span className="text-[#9b2c2c]"> *</span> : null}
       </span>
       <input
         type={type}
@@ -182,7 +178,7 @@ function Field({
         min={min}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-md border border-stone-300 bg-stone-50 px-3 py-2 outline-none focus:bg-white focus:ring-2 focus:ring-teal-700/30"
+        className="field"
       />
     </label>
   );

@@ -80,7 +80,10 @@ export function RequestDetail({ id }: { id: string }) {
     setActionOk(null);
   }
 
-  async function runAction(fn: () => Promise<ReturnRequestDto | void>, okMsg: string) {
+  async function runAction(
+    fn: () => Promise<ReturnRequestDto | void>,
+    okMsg: string,
+  ) {
     clearFlash();
     setBusy(true);
     try {
@@ -144,8 +147,7 @@ export function RequestDetail({ id }: { id: string }) {
         transitionRequest(id, {
           status: "APPROVED",
           resolution,
-          refundAmount:
-            resolution === "REFUND" ? Number(refundAmount) : null,
+          refundAmount: resolution === "REFUND" ? Number(refundAmount) : null,
         }),
       "Request approved.",
     );
@@ -185,7 +187,7 @@ export function RequestDetail({ id }: { id: string }) {
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-500">
+      <div className="panel p-8 text-center text-sm text-[var(--muted)]">
         Loading request…
       </div>
     );
@@ -195,7 +197,10 @@ export function RequestDetail({ id }: { id: string }) {
     return (
       <div className="space-y-4">
         <Alert title="Request unavailable">{error ?? "Not found."}</Alert>
-        <Link href="/" className="text-sm text-teal-800 hover:underline">
+        <Link
+          href="/"
+          className="text-sm font-medium text-[var(--accent)] hover:underline"
+        >
           Back to desk
         </Link>
       </div>
@@ -210,16 +215,19 @@ export function RequestDetail({ id }: { id: string }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <Link href="/" className="text-sm text-teal-800 hover:underline">
+          <Link
+            href="/"
+            className="text-sm font-medium text-[var(--accent)] hover:underline"
+          >
             ← Desk
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-3">
-            <h1 className="font-mono text-2xl font-semibold text-stone-900">
+            <h1 className="font-mono text-2xl font-semibold tracking-tight">
               {request.reference}
             </h1>
             <StatusBadge status={request.status} />
           </div>
-          <p className="mt-1 text-sm text-stone-500">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             Opened {formatDate(request.createdAt)} · Updated{" "}
             {formatDate(request.updatedAt)}
           </p>
@@ -232,7 +240,7 @@ export function RequestDetail({ id }: { id: string }) {
               type="button"
               disabled={busy}
               onClick={() => onTransition(next)}
-              className="rounded-md bg-teal-800 px-3 py-2 text-sm font-medium text-white hover:bg-teal-700 disabled:opacity-60"
+              className="btn btn-primary"
             >
               Move to {labelStatus(next)}
             </button>
@@ -245,7 +253,7 @@ export function RequestDetail({ id }: { id: string }) {
                 setEditing((v) => !v);
                 clearFlash();
               }}
-              className="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-800 hover:bg-stone-50"
+              className="btn btn-secondary"
             >
               {editing ? "Cancel edit" : "Edit details"}
             </button>
@@ -255,7 +263,7 @@ export function RequestDetail({ id }: { id: string }) {
               type="button"
               disabled={busy}
               onClick={onRemove}
-              className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800 hover:bg-rose-100"
+              className="btn border border-[#f0c4c4] bg-[#fff5f5] text-[#7f1d1d] hover:bg-[#ffe8e8]"
             >
               Remove from desk
             </button>
@@ -273,12 +281,10 @@ export function RequestDetail({ id }: { id: string }) {
       {approveOpen ? (
         <form
           onSubmit={onApprove}
-          className="rounded-xl border border-amber-200 bg-amber-50/70 p-4"
+          className="rounded-[10px] border border-[#ead7a8] bg-[#fff8e8] p-4"
         >
-          <h2 className="font-display text-lg text-stone-900">
-            Approve with a resolution
-          </h2>
-          <p className="mt-1 text-sm text-stone-600">
+          <h2 className="text-base font-semibold">Approve with a resolution</h2>
+          <p className="mt-1 text-sm text-[var(--muted)]">
             Approval needs Refund, Replacement, or Store Credit. Refunds need an
             amount greater than zero.
           </p>
@@ -288,7 +294,7 @@ export function RequestDetail({ id }: { id: string }) {
               <select
                 value={resolution}
                 onChange={(e) => setResolution(e.target.value)}
-                className="w-full rounded-md border border-stone-300 bg-white px-3 py-2"
+                className="field !bg-white"
               >
                 {RESOLUTIONS.map((r) => (
                   <option key={r} value={r}>
@@ -299,7 +305,9 @@ export function RequestDetail({ id }: { id: string }) {
             </label>
             {resolution === "REFUND" ? (
               <label className="text-sm">
-                <span className="mb-1 block font-medium">Refund amount (INR)</span>
+                <span className="mb-1 block font-medium">
+                  Refund amount (INR)
+                </span>
                 <input
                   type="number"
                   min="0.01"
@@ -307,23 +315,19 @@ export function RequestDetail({ id }: { id: string }) {
                   required
                   value={refundAmount}
                   onChange={(e) => setRefundAmount(e.target.value)}
-                  className="w-full rounded-md border border-stone-300 bg-white px-3 py-2"
+                  className="field !bg-white"
                 />
               </label>
             ) : null}
           </div>
           <div className="mt-3 flex gap-2">
-            <button
-              type="submit"
-              disabled={busy}
-              className="rounded-md bg-teal-800 px-3 py-2 text-sm text-white disabled:opacity-60"
-            >
+            <button type="submit" disabled={busy} className="btn btn-primary">
               Confirm approval
             </button>
             <button
               type="button"
               onClick={() => setApproveOpen(false)}
-              className="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm"
+              className="btn btn-secondary"
             >
               Cancel
             </button>
@@ -332,11 +336,8 @@ export function RequestDetail({ id }: { id: string }) {
       ) : null}
 
       {editing ? (
-        <form
-          onSubmit={onSaveEdit}
-          className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
-        >
-          <h2 className="font-display text-lg">Edit customer & item</h2>
+        <form onSubmit={onSaveEdit} className="panel p-4">
+          <h2 className="text-base font-semibold">Edit customer & item</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {(
               [
@@ -350,9 +351,7 @@ export function RequestDetail({ id }: { id: string }) {
               ] as const
             ).map(([key, label]) => (
               <label key={key} className="text-sm">
-                <span className="mb-1 block font-medium text-stone-700">
-                  {label}
-                </span>
+                <span className="mb-1 block font-medium">{label}</span>
                 <input
                   type={key === "quantity" ? "number" : "text"}
                   min={key === "quantity" ? 1 : undefined}
@@ -361,20 +360,18 @@ export function RequestDetail({ id }: { id: string }) {
                   onChange={(e) =>
                     setEditForm((prev) => ({ ...prev, [key]: e.target.value }))
                   }
-                  className="w-full rounded-md border border-stone-300 bg-stone-50 px-3 py-2"
+                  className="field"
                 />
               </label>
             ))}
             <label className="text-sm">
-              <span className="mb-1 block font-medium text-stone-700">
-                Reason
-              </span>
+              <span className="mb-1 block font-medium">Reason</span>
               <select
                 value={editForm.reason}
                 onChange={(e) =>
                   setEditForm((prev) => ({ ...prev, reason: e.target.value }))
                 }
-                className="w-full rounded-md border border-stone-300 bg-stone-50 px-3 py-2"
+                className="field"
               >
                 {REASONS.map((r) => (
                   <option key={r} value={r}>
@@ -387,23 +384,23 @@ export function RequestDetail({ id }: { id: string }) {
           <button
             type="submit"
             disabled={busy}
-            className="mt-4 rounded-md bg-teal-800 px-3 py-2 text-sm text-white disabled:opacity-60"
+            className="btn btn-primary mt-4"
           >
             Save changes
           </button>
         </form>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
-          <section className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
-            <h2 className="font-display text-lg text-stone-900">Customer</h2>
+        <div className="grid gap-3 lg:grid-cols-2">
+          <section className="panel p-4">
+            <h2 className="text-base font-semibold">Customer</h2>
             <dl className="mt-3 space-y-2 text-sm">
               <Row label="Name" value={request.customerName} />
               <Row label="Email" value={request.customerEmail} />
               <Row label="Phone" value={request.customerPhone || "—"} />
             </dl>
           </section>
-          <section className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
-            <h2 className="font-display text-lg text-stone-900">Item</h2>
+          <section className="panel p-4">
+            <h2 className="text-base font-semibold">Item</h2>
             <dl className="mt-3 space-y-2 text-sm">
               <Row label="Order" value={request.orderId} />
               <Row label="SKU" value={request.itemSku} />
@@ -412,44 +409,41 @@ export function RequestDetail({ id }: { id: string }) {
               <Row label="Reason" value={labelReason(request.reason)} />
             </dl>
           </section>
-          <section className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm lg:col-span-2">
-            <h2 className="font-display text-lg text-stone-900">Resolution</h2>
+          <section className="panel p-4 lg:col-span-2">
+            <h2 className="text-base font-semibold">Resolution</h2>
             <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
               <Row label="Outcome" value={labelResolution(request.resolution)} />
-              <Row
-                label="Refund"
-                value={formatMoney(request.refundAmount)}
-              />
+              <Row label="Refund" value={formatMoney(request.refundAmount)} />
               <Row label="Status" value={labelStatus(request.status)} />
             </dl>
           </section>
         </div>
       )}
 
-      <section className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
-        <h2 className="font-display text-lg text-stone-900">Notes</h2>
-        <p className="mt-1 text-sm text-stone-500">
+      <section className="panel p-4">
+        <h2 className="text-base font-semibold">Notes</h2>
+        <p className="mt-1 text-sm text-[var(--muted)]">
           Notes can be added at any point. Once written they stay forever.
         </p>
 
-        <ul className="mt-4 space-y-3">
+        <ul className="mt-4 space-y-2.5">
           {(request.notes ?? []).length === 0 ? (
-            <li className="rounded-lg border border-dashed border-stone-200 px-3 py-4 text-sm text-stone-500">
+            <li className="rounded-md border border-dashed border-[var(--line)] px-3 py-4 text-sm text-[var(--muted)]">
               No notes yet.
             </li>
           ) : (
             (request.notes ?? []).map((note) => (
               <li
                 key={note.id}
-                className="rounded-lg border border-stone-100 bg-stone-50 px-3 py-3"
+                className="rounded-md border border-[var(--line)] bg-[var(--soft)] px-3 py-3"
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs text-stone-500">
-                  <span className="font-semibold text-stone-700">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs text-[var(--muted)]">
+                  <span className="font-semibold text-[var(--foreground)]">
                     {note.author}
                   </span>
                   <span>{formatDate(note.createdAt)}</span>
                 </div>
-                <p className="mt-1 whitespace-pre-wrap text-sm text-stone-800">
+                <p className="mt-1 whitespace-pre-wrap text-sm">
                   {note.body}
                 </p>
               </li>
@@ -457,7 +451,10 @@ export function RequestDetail({ id }: { id: string }) {
           )}
         </ul>
 
-        <form onSubmit={onAddNote} className="mt-4 space-y-3 border-t border-stone-100 pt-4">
+        <form
+          onSubmit={onAddNote}
+          className="mt-4 space-y-3 border-t border-[var(--line)] pt-4"
+        >
           <div className="grid gap-3 sm:grid-cols-[160px_1fr]">
             <label className="text-sm">
               <span className="mb-1 block font-medium">Author</span>
@@ -465,7 +462,7 @@ export function RequestDetail({ id }: { id: string }) {
                 required
                 value={noteAuthor}
                 onChange={(e) => setNoteAuthor(e.target.value)}
-                className="w-full rounded-md border border-stone-300 bg-stone-50 px-3 py-2"
+                className="field"
               />
             </label>
             <label className="text-sm">
@@ -475,7 +472,7 @@ export function RequestDetail({ id }: { id: string }) {
                 rows={3}
                 value={noteBody}
                 onChange={(e) => setNoteBody(e.target.value)}
-                className="w-full rounded-md border border-stone-300 bg-stone-50 px-3 py-2"
+                className="field"
                 placeholder="What did the customer say? What did you check?"
               />
             </label>
@@ -483,7 +480,7 @@ export function RequestDetail({ id }: { id: string }) {
           <button
             type="submit"
             disabled={busy || !noteBody.trim()}
-            className="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50 disabled:opacity-60"
+            className="btn btn-secondary"
           >
             Add note
           </button>
@@ -496,8 +493,8 @@ export function RequestDetail({ id }: { id: string }) {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex gap-3">
-      <dt className="w-24 shrink-0 text-stone-500">{label}</dt>
-      <dd className="min-w-0 break-words font-medium text-stone-900">{value}</dd>
+      <dt className="w-24 shrink-0 text-[var(--muted)]">{label}</dt>
+      <dd className="min-w-0 break-words font-medium">{value}</dd>
     </div>
   );
 }
